@@ -1,5 +1,164 @@
 {
+  "cycle": 1,
   "data_complete": false,
-  "status": "not_run_yet",
-  "note": "This placeholder is replaced by the evolution workflow."
+  "evolution": {
+    "deprecated_this_cycle": [],
+    "experiment": {
+      "actor_url": null,
+      "attempt": 1,
+      "canary_passed": false,
+      "candidate_title": "LinkedIn Job Postings Extractor",
+      "kind": "candidate_rejected",
+      "promoted": false,
+      "quality_score": 0.0,
+      "reason": "domain is disallowed by policy: linkedin.com; domain is disallowed by policy: linkedin.com",
+      "source_kind": "llm"
+    },
+    "experiments": [
+      {
+        "actor_url": null,
+        "attempt": 1,
+        "canary_passed": false,
+        "candidate_title": "LinkedIn Job Postings Extractor",
+        "kind": "candidate_rejected",
+        "promoted": false,
+        "quality_score": 0.0,
+        "reason": "domain is disallowed by policy: linkedin.com; domain is disallowed by policy: linkedin.com",
+        "source_kind": "llm"
+      },
+      {
+        "actor_url": null,
+        "attempt": 2,
+        "canary_passed": false,
+        "candidate_title": "Google News Brand Mention Extractor",
+        "kind": "candidate_rejected",
+        "promoted": false,
+        "quality_score": 0.0,
+        "reason": "invalid domain: news.google.com/rss; invalid slug name; invalid domain: news.google.com/rss; invalid slug name",
+        "source_kind": "llm"
+      },
+      {
+        "actor_url": null,
+        "attempt": 3,
+        "canary_passed": false,
+        "candidate_title": "Google Shopping Ads Extractor",
+        "kind": "canary_failed",
+        "promoted": false,
+        "quality_score": 0.885,
+        "reason": "canary_deploy_or_smoke_failed_ApifyAPIError_400",
+        "source_kind": "llm"
+      },
+      {
+        "actor_url": null,
+        "attempt": 4,
+        "canary_passed": false,
+        "candidate_title": "HN Buyer Pain & Payment Signals",
+        "kind": "canary_failed",
+        "promoted": false,
+        "quality_score": 0.945,
+        "reason": "smoke run returned zero rows",
+        "source_kind": "blueprint_fallback"
+      }
+    ],
+    "mutation": {
+      "prompt_changed": false,
+      "rollback": false,
+      "weights_changed": false
+    },
+    "policy_version": 1,
+    "source_kind": "llm",
+    "strategy_id": "weekly-two-product-profit-gated-hill-climb"
+  },
+  "generated_at_utc": "2026-12-31T21:51:47.312623+00:00",
+  "guardrails": {
+    "auto_publish": true,
+    "canary_required_passes": 1,
+    "kill_after_days": 21,
+    "max_event_price_usd": 0.1,
+    "max_public_experiments": 12,
+    "max_smoke_charge_usd": 0.2,
+    "min_event_price_usd": 0.01,
+    "min_quality_score": 0.78
+  },
+  "market_demand_proxy": [
+    {
+      "demand_proxy": 60.23,
+      "query": "ad creative research",
+      "top_actor": "jmlp/meta-ad-library-scraper",
+      "top_users_30d": 2426
+    },
+    {
+      "demand_proxy": 58.27,
+      "query": "market research",
+      "top_actor": "automationnation/google-trends-scraper",
+      "top_users_30d": 1636
+    },
+    {
+      "demand_proxy": 31.8,
+      "query": "review insights",
+      "top_actor": "saswave/amazon-product-scraper",
+      "top_users_30d": 1655
+    },
+    {
+      "demand_proxy": 26.64,
+      "query": "product research",
+      "top_actor": "automationnation/google-trends-scraper",
+      "top_users_30d": 1636
+    },
+    {
+      "demand_proxy": 24.35,
+      "query": "AI brand visibility",
+      "top_actor": "trakk/ahrefs-seo-scraper",
+      "top_users_30d": 1307
+    }
+  ],
+  "portfolio": {
+    "cost_usd_current_month": null,
+    "currency": "USD",
+    "fitness_score": 0.3466,
+    "items": [
+      {
+        "paying_users": null,
+        "profit_usd": null,
+        "status": "tracked",
+        "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
+        "total_runs": 1,
+        "url": "https://apify.com/silent-apex-data/sponsorscan"
+      }
+    ],
+    "paying_users_current_month": null,
+    "profit_usd_current_month": null,
+    "public_experiments": 0,
+    "tracked_core_products": 1
+  },
+  "production": {
+    "attainment_rule": "Only successful public PPE promotions count. Rejected, duplicate, offline-only, and private-canary candidates do not meet the target.",
+    "attempts": 4,
+    "attempts_this_cycle": 4,
+    "canary_passed": 0,
+    "deprecated": 0,
+    "duplicates_skipped": 0,
+    "generated": 4,
+    "published": 0,
+    "published_this_cycle": 0,
+    "rejected": 4,
+    "status": "backfill_required",
+    "target_met": false,
+    "target_remaining": 2,
+    "validated": 2,
+    "week_start_utc": "2026-12-28",
+    "weekly_program_target": 2
+  },
+  "production_guardrails": {
+    "max_generation_attempts_per_cycle": 4,
+    "max_publications_per_cycle": 2,
+    "week_starts": "Monday",
+    "week_timezone": "UTC"
+  },
+  "revenue_truth": "Only paying_users and profit_usd from Apify analytics represent payout-relevant results. Public users or free runs are not revenue.",
+  "schema_version": 2,
+  "warnings": [
+    "analytics_breakdown_unavailable",
+    "llm_failed_LLMError"
+  ]
 }

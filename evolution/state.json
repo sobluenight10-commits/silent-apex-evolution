@@ -1,22 +1,127 @@
 {
-  "cycle": 0,
-  "best_genome": null,
+  "baseline_fitness": 0.3466,
+  "baseline_genome": {
+    "demand_queries": [
+      "market research",
+      "competitor intelligence",
+      "customer pain analysis",
+      "AI brand visibility",
+      "review insights",
+      "ad creative research",
+      "product research",
+      "prospect intelligence"
+    ],
+    "fitness_weights": {
+      "cost_penalty": 0.5,
+      "log_runs": 0.5,
+      "paying_users": 3.0,
+      "profit_usd": 10.0
+    },
+    "mutation": {
+      "cycles_per_generation": 3,
+      "max_prompt_chars": 4500,
+      "rollback_tolerance": 0.2,
+      "weight_step": 0.05
+    },
+    "policy_version": 1,
+    "production": {
+      "max_generation_attempts_per_cycle": 4,
+      "max_publications_per_cycle": 2,
+      "week_starts": "Monday",
+      "week_timezone": "UTC"
+    },
+    "promotion": {
+      "auto_publish": true,
+      "canary_required_passes": 1,
+      "kill_after_days": 21,
+      "max_event_price_usd": 0.1,
+      "max_public_experiments": 12,
+      "max_smoke_charge_usd": 0.2,
+      "min_event_price_usd": 0.01,
+      "min_quality_score": 0.78
+    },
+    "prompt": "Propose ONE narrow, owner-invisible B2B micro-tool for Apify Store that transforms public data into evidence-linked business research output. It must require no login, no CAPTCHA bypass, no personal data, no outreach, and no daily human work. Charge per useful structured row only, never per duplicate. Include source URLs and honest limitations. Output strict JSON only with fields: name (lowercase-hyphen), title, description, event_key (lowercase-hyphen), event_price_usd (0.01 to 0.10), allowed_domains (array), worker_code (Python function run_job(query,max_items,http_get) returning list of dict rows; each row must include title and evidence_url), test_cases (at least 2 objects with input {query,max_items}, fixtures mapping URL to fake JSON response, min_rows, required_fields), smoke_input ({query,max_items}). Allowed worker imports are math, json, re, datetime, urllib.parse, collections only. Do not access env, files, subprocess, or secret tokens.",
+    "scoring_weights": {
+      "evidence_value": 0.25,
+      "honest_limits": 0.15,
+      "market_fit": 0.2,
+      "test_reliability": 0.4
+    },
+    "strategy_id": "weekly-two-product-profit-gated-hill-climb",
+    "weekly_program_target": 2
+  },
   "best_fitness": null,
-  "generation_start_cycle": 0,
-  "previous_genome": null,
+  "best_genome": null,
+  "cycle": 1,
+  "failed_spec_hashes": [
+    "541cda378fd0380a",
+    "8303ef2c8edaafdb",
+    "95fcc7ca1ffd54aa",
+    "cc54edcadc2e4668"
+  ],
+  "generation_start_cycle": 1,
+  "history": [
+    {
+      "attempt": 1,
+      "cycle": 1,
+      "kind": "candidate_rejected",
+      "reason": "domain is disallowed by policy: linkedin.com; domain is disallowed by policy: linkedin.com",
+      "title": "LinkedIn Job Postings Extractor"
+    },
+    {
+      "attempt": 2,
+      "cycle": 1,
+      "kind": "candidate_rejected",
+      "reason": "invalid domain: news.google.com/rss; invalid slug name; invalid domain: news.google.com/rss; invalid slug name",
+      "title": "Google News Brand Mention Extractor"
+    },
+    {
+      "attempt": 3,
+      "cycle": 1,
+      "kind": "canary_failed",
+      "reason": "canary_deploy_or_smoke_failed_ApifyAPIError_400",
+      "title": "Google Shopping Ads Extractor"
+    },
+    {
+      "attempt": 4,
+      "cycle": 1,
+      "kind": "canary_failed",
+      "title": "HN Buyer Pain & Payment Signals"
+    }
+  ],
   "portfolio": [
     {
       "actor_id": "r2NGOl6pdu3wEoDRf",
-      "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
-      "spec_name": "sponsorscan",
-      "status": "tracked",
-      "url": "https://apify.com/silent-apex-data/sponsorscan",
+      "cost_usd": null,
+      "is_listed": null,
       "paying_users": null,
       "profit_usd": null,
-      "cost_usd": null
+      "public_api_stats": {
+        "total_runs": 1,
+        "total_users": 1
+      },
+      "spec_name": "sponsorscan",
+      "status": "tracked",
+      "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
+      "total_runs": 1,
+      "url": "https://apify.com/silent-apex-data/sponsorscan"
     }
   ],
-  "history": [],
-  "weekly_production": null,
+  "previous_genome": null,
+  "seen_spec_hashes": [],
+  "weekly_production": {
+    "attempts": 4,
+    "canary_passed": 0,
+    "deprecated": 0,
+    "duplicates_skipped": 0,
+    "generated": 4,
+    "published": 0,
+    "rejected": 4,
+    "target": 2,
+    "target_met": false,
+    "target_remaining": 2,
+    "validated": 2,
+    "week_start_utc": "2026-12-28"
+  },
   "weekly_production_history": []
 }
