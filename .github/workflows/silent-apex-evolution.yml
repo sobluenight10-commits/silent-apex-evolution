@@ -1,0 +1,50 @@
+name: Silent Apex self-evolution
+
+on:
+  schedule:
+    # Two bounded runs daily. Each run backfills any unmet weekly target;
+    # Kimi reports at 09:00 local time after the repository URL is connected.
+    - cron: "0 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: silent-apex-self-evolution
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      PYTHONPATH: scripts
+    steps:
+      - name: Check out evolution repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: python -m pip install --quiet requests
+
+      - name: Run unit and safety tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute production, backfill, and evolution cycle
+        run: python scripts/evolve.py
+
+      - name: Persist genome, state, and aggregate report
+        run: |
+          git config user.name "silent-apex-evolution[bot]"
+          git config user.email "silent-apex-evolution[bot]@users.noreply.github.com"
+          git add evolution/genome.json evolution/state.json public/latest-report.json
+          git diff --cached --quiet || (git commit -m "chore(evolution): complete bounded cycle" && git push)
