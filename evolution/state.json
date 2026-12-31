@@ -1,0 +1,22 @@
+{
+  "cycle": 0,
+  "best_genome": null,
+  "best_fitness": null,
+  "generation_start_cycle": 0,
+  "previous_genome": null,
+  "portfolio": [
+    {
+      "actor_id": "r2NGOl6pdu3wEoDRf",
+      "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
+      "spec_name": "sponsorscan",
+      "status": "tracked",
+      "url": "https://apify.com/silent-apex-data/sponsorscan",
+      "paying_users": null,
+      "profit_usd": null,
+      "cost_usd": null
+    }
+  ],
+  "history": [],
+  "weekly_production": null,
+  "weekly_production_history": []
+}
