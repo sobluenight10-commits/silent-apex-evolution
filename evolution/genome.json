@@ -1,0 +1,50 @@
+{
+  "policy_version": 1,
+  "strategy_id": "weekly-two-product-profit-gated-hill-climb",
+  "weekly_program_target": 2,
+  "production": {
+    "max_publications_per_cycle": 2,
+    "max_generation_attempts_per_cycle": 4,
+    "week_timezone": "UTC",
+    "week_starts": "Monday"
+  },
+  "fitness_weights": {
+    "profit_usd": 10.0,
+    "paying_users": 3.0,
+    "log_runs": 0.5,
+    "cost_penalty": 0.5
+  },
+  "scoring_weights": {
+    "test_reliability": 0.40,
+    "evidence_value": 0.25,
+    "market_fit": 0.20,
+    "honest_limits": 0.15
+  },
+  "prompt": "Propose ONE narrow, owner-invisible B2B micro-tool for Apify Store that transforms public data into evidence-linked business research output. It must require no login, no CAPTCHA bypass, no personal data, no outreach, and no daily human work. Charge per useful structured row only, never per duplicate. Include source URLs and honest limitations. Output strict JSON only with fields: name (lowercase-hyphen), title, description, event_key (lowercase-hyphen), event_price_usd (0.01 to 0.10), allowed_domains (array), worker_code (Python function run_job(query,max_items,http_get) returning list of dict rows; each row must include title and evidence_url), test_cases (at least 2 objects with input {query,max_items}, fixtures mapping URL to fake JSON response, min_rows, required_fields), smoke_input ({query,max_items}). Allowed worker imports are math, json, re, datetime, urllib.parse, collections only. Do not access env, files, subprocess, or secret tokens.",
+  "promotion": {
+    "auto_publish": true,
+    "min_quality_score": 0.78,
+    "canary_required_passes": 1,
+    "max_public_experiments": 12,
+    "kill_after_days": 21,
+    "min_event_price_usd": 0.01,
+    "max_event_price_usd": 0.10,
+    "max_smoke_charge_usd": 0.20
+  },
+  "mutation": {
+    "cycles_per_generation": 3,
+    "rollback_tolerance": 0.20,
+    "weight_step": 0.05,
+    "max_prompt_chars": 4500
+  },
+  "demand_queries": [
+    "market research",
+    "competitor intelligence",
+    "customer pain analysis",
+    "AI brand visibility",
+    "review insights",
+    "ad creative research",
+    "product research",
+    "prospect intelligence"
+  ]
+}
