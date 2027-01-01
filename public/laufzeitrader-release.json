@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "product": "LaufzeitRadar — EU Contract Expiry & Renewal Signals",
+  "actor_id": "rsm7LOz0XA04ahjKI",
+  "actor_url": "https://apify.com/silent-apex-data/laufzeitrader",
+  "is_public": true,
+  "is_listed": null,
+  "pricing_model": "PAY_PER_EVENT",
+  "event_name": "contract-expiry-signal",
+  "event_price_usd": 0.02,
+  "published_at": "2027-01-01T00:38:01.147Z",
+  "build_id": "TOUJipmmie8k6x8Hd",
+  "private_run_id": null,
+  "public_run_id": "dKApFfeIU6VuPDoan",
+  "private_smoke_rows": null,
+  "public_smoke_rows": 2,
+  "platform_charged_event_counts": {
+    "contract-expiry-signal": 2
+  },
+  "public_ppe_and_smoke_verified": true,
+  "external_customer_billing_verified": false,
+  "public_release_verified": true,
+  "verification_scope": "Public PPE configuration plus live output; not external customer payment proof.",
+  "verified_at": "2027-01-01T00:47:44.579393+00:00",
+  "paying_customers": null,
+  "net_profit_usd": null
+}

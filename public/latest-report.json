@@ -1,63 +1,28 @@
 {
-  "cycle": 1,
+  "cycle": 2,
   "data_complete": false,
   "evolution": {
     "deprecated_this_cycle": [],
     "experiment": {
       "actor_url": null,
-      "attempt": 1,
       "canary_passed": false,
-      "candidate_title": "LinkedIn Job Postings Extractor",
-      "kind": "candidate_rejected",
+      "candidate_title": null,
+      "kind": "policy_only",
       "promoted": false,
-      "quality_score": 0.0,
-      "reason": "domain is disallowed by policy: linkedin.com; domain is disallowed by policy: linkedin.com",
-      "source_kind": "llm"
+      "quality_score": null,
+      "reason": "weekly_target_already_met",
+      "source_kind": "none"
     },
     "experiments": [
       {
         "actor_url": null,
-        "attempt": 1,
         "canary_passed": false,
-        "candidate_title": "LinkedIn Job Postings Extractor",
-        "kind": "candidate_rejected",
+        "candidate_title": null,
+        "kind": "policy_only",
         "promoted": false,
-        "quality_score": 0.0,
-        "reason": "domain is disallowed by policy: linkedin.com; domain is disallowed by policy: linkedin.com",
-        "source_kind": "llm"
-      },
-      {
-        "actor_url": null,
-        "attempt": 2,
-        "canary_passed": false,
-        "candidate_title": "Google News Brand Mention Extractor",
-        "kind": "candidate_rejected",
-        "promoted": false,
-        "quality_score": 0.0,
-        "reason": "invalid domain: news.google.com/rss; invalid slug name; invalid domain: news.google.com/rss; invalid slug name",
-        "source_kind": "llm"
-      },
-      {
-        "actor_url": null,
-        "attempt": 3,
-        "canary_passed": false,
-        "candidate_title": "Google Shopping Ads Extractor",
-        "kind": "canary_failed",
-        "promoted": false,
-        "quality_score": 0.885,
-        "reason": "canary_deploy_or_smoke_failed_ApifyAPIError_400",
-        "source_kind": "llm"
-      },
-      {
-        "actor_url": null,
-        "attempt": 4,
-        "canary_passed": false,
-        "candidate_title": "HN Buyer Pain & Payment Signals",
-        "kind": "canary_failed",
-        "promoted": false,
-        "quality_score": 0.945,
-        "reason": "smoke run returned zero rows",
-        "source_kind": "blueprint_fallback"
+        "quality_score": null,
+        "reason": "weekly_target_already_met",
+        "source_kind": "none"
       }
     ],
     "mutation": {
@@ -66,10 +31,10 @@
       "weights_changed": false
     },
     "policy_version": 1,
-    "source_kind": "llm",
+    "source_kind": "none",
     "strategy_id": "weekly-two-product-profit-gated-hill-climb"
   },
-  "generated_at_utc": "2026-12-31T21:51:47.312623+00:00",
+  "generated_at_utc": "2027-01-01T00:47:44.835958+00:00",
   "guardrails": {
     "auto_publish": true,
     "canary_required_passes": 1,
@@ -88,20 +53,14 @@
       "top_users_30d": 2426
     },
     {
-      "demand_proxy": 58.27,
-      "query": "market research",
-      "top_actor": "automationnation/google-trends-scraper",
-      "top_users_30d": 1636
-    },
-    {
       "demand_proxy": 31.8,
       "query": "review insights",
       "top_actor": "saswave/amazon-product-scraper",
       "top_users_30d": 1655
     },
     {
-      "demand_proxy": 26.64,
-      "query": "product research",
+      "demand_proxy": 28.78,
+      "query": "market research",
       "top_actor": "automationnation/google-trends-scraper",
       "top_users_30d": 1636
     },
@@ -110,12 +69,18 @@
       "query": "AI brand visibility",
       "top_actor": "trakk/ahrefs-seo-scraper",
       "top_users_30d": 1307
+    },
+    {
+      "demand_proxy": 22.09,
+      "query": "product research",
+      "top_actor": "automationnation/google-trends-scraper",
+      "top_users_30d": 1636
     }
   ],
   "portfolio": {
     "cost_usd_current_month": null,
     "currency": "USD",
-    "fitness_score": 0.3466,
+    "fitness_score": 0.8047,
     "items": [
       {
         "paying_users": null,
@@ -124,27 +89,35 @@
         "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
         "total_runs": 1,
         "url": "https://apify.com/silent-apex-data/sponsorscan"
+      },
+      {
+        "paying_users": null,
+        "profit_usd": null,
+        "status": "tracked",
+        "title": "LaufzeitRadar — EU Contract Expiry & Renewal Signals",
+        "total_runs": 3,
+        "url": "https://apify.com/silent-apex-data/laufzeitrader"
       }
     ],
     "paying_users_current_month": null,
     "profit_usd_current_month": null,
     "public_experiments": 0,
-    "tracked_core_products": 1
+    "tracked_core_products": 2
   },
   "production": {
     "attainment_rule": "Only successful public PPE promotions count. Rejected, duplicate, offline-only, and private-canary candidates do not meet the target.",
     "attempts": 4,
-    "attempts_this_cycle": 4,
+    "attempts_this_cycle": 0,
     "canary_passed": 0,
     "deprecated": 0,
     "duplicates_skipped": 0,
     "generated": 4,
-    "published": 0,
+    "published": 2,
     "published_this_cycle": 0,
     "rejected": 4,
-    "status": "backfill_required",
-    "target_met": false,
-    "target_remaining": 2,
+    "status": "target_met",
+    "target_met": true,
+    "target_remaining": 0,
     "validated": 2,
     "week_start_utc": "2026-12-28",
     "weekly_program_target": 2
@@ -158,7 +131,6 @@
   "revenue_truth": "Only paying_users and profit_usd from Apify analytics represent payout-relevant results. Public users or free runs are not revenue.",
   "schema_version": 2,
   "warnings": [
-    "analytics_breakdown_unavailable",
-    "llm_failed_LLMError"
+    "analytics_breakdown_unavailable"
   ]
 }

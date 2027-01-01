@@ -52,7 +52,7 @@
   },
   "best_fitness": null,
   "best_genome": null,
-  "cycle": 1,
+  "cycle": 2,
   "failed_spec_hashes": [
     "541cda378fd0380a",
     "8303ef2c8edaafdb",
@@ -87,6 +87,13 @@
       "cycle": 1,
       "kind": "canary_failed",
       "title": "HN Buyer Pain & Payment Signals"
+    },
+    {
+      "actor_id": "rsm7LOz0XA04ahjKI",
+      "cycle": 1,
+      "kind": "manual_product_public_ppe_verified",
+      "title": "LaufzeitRadar — EU Contract Expiry & Renewal Signals",
+      "verified_at": "2027-01-01T00:47:44.579393+00:00"
     }
   ],
   "portfolio": [
@@ -95,16 +102,45 @@
       "cost_usd": null,
       "is_listed": null,
       "paying_users": null,
+      "pricing_model": "PAY_PER_EVENT",
       "profit_usd": null,
       "public_api_stats": {
         "total_runs": 1,
         "total_users": 1
       },
+      "public_release_verified": true,
+      "published_at": "2026-12-31T20:25:33.288Z",
       "spec_name": "sponsorscan",
       "status": "tracked",
       "title": "SponsorScan — YouTube Creator Commercial Signal Audit",
       "total_runs": 1,
       "url": "https://apify.com/silent-apex-data/sponsorscan"
+    },
+    {
+      "actor_id": "rsm7LOz0XA04ahjKI",
+      "cost_usd": null,
+      "is_listed": null,
+      "paying_users": null,
+      "pricing_model": "PAY_PER_EVENT",
+      "profit_usd": null,
+      "public_api_stats": {
+        "total_runs": 3,
+        "total_users": 1
+      },
+      "public_release_verified": true,
+      "published_at": "2027-01-01T00:38:01.147Z",
+      "release_verification": {
+        "platform_charged_event_counts": {
+          "contract-expiry-signal": 2
+        },
+        "private_smoke_rows": null,
+        "public_smoke_rows": 2
+      },
+      "spec_name": "laufzeitrader",
+      "status": "tracked",
+      "title": "LaufzeitRadar — EU Contract Expiry & Renewal Signals",
+      "total_runs": 3,
+      "url": "https://apify.com/silent-apex-data/laufzeitrader"
     }
   ],
   "previous_genome": null,
@@ -115,12 +151,16 @@
     "deprecated": 0,
     "duplicates_skipped": 0,
     "generated": 4,
-    "published": 0,
+    "published": 2,
     "rejected": 4,
     "target": 2,
-    "target_met": false,
-    "target_remaining": 2,
+    "target_met": true,
+    "target_remaining": 0,
     "validated": 2,
+    "verified_public_product_ids": [
+      "r2NGOl6pdu3wEoDRf",
+      "rsm7LOz0XA04ahjKI"
+    ],
     "week_start_utc": "2026-12-28"
   },
   "weekly_production_history": []
