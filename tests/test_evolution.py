@@ -18,6 +18,17 @@ from engine_utils import make_actor_files, validate_spec  # noqa: E402
 from sandbox import run_tests, validate_source  # noqa: E402
 
 
+def fresh_state() -> dict:
+    """Isolated state independent of real weekly production and portfolio history."""
+    return {
+        "cycle": 0,
+        "portfolio": [],
+        "history": [],
+        "seen_spec_hashes": [],
+        "failed_spec_hashes": [],
+    }
+
+
 class FakeClient:
     def __init__(self) -> None:
         self.promoted: list[str] = []
@@ -91,7 +102,7 @@ class EvolutionCycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             genome = copy.deepcopy(json.loads((ROOT / "evolution/genome.json").read_text()))
-            state = copy.deepcopy(json.loads((ROOT / "evolution/state.json").read_text()))
+            state = fresh_state()
             gp, sp, rp = tmp_path / "genome.json", tmp_path / "state.json", tmp_path / "report.json"
             gp.write_text(json.dumps(genome))
             sp.write_text(json.dumps(state))
@@ -118,7 +129,7 @@ class EvolutionCycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             genome = copy.deepcopy(json.loads((ROOT / "evolution/genome.json").read_text()))
-            state = copy.deepcopy(json.loads((ROOT / "evolution/state.json").read_text()))
+            state = fresh_state()
             gp, sp, rp = tmp_path / "genome.json", tmp_path / "state.json", tmp_path / "report.json"
             gp.write_text(json.dumps(genome))
             sp.write_text(json.dumps(state))
@@ -161,7 +172,7 @@ class EvolutionCycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             genome = copy.deepcopy(json.loads((ROOT / "evolution/genome.json").read_text()))
-            state = copy.deepcopy(json.loads((ROOT / "evolution/state.json").read_text()))
+            state = fresh_state()
             gp, sp, rp = tmp_path / "genome.json", tmp_path / "state.json", tmp_path / "report.json"
             gp.write_text(json.dumps(genome))
             sp.write_text(json.dumps(state))
@@ -214,7 +225,7 @@ class EvolutionCycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             genome = copy.deepcopy(json.loads((ROOT / "evolution/genome.json").read_text()))
-            state = copy.deepcopy(json.loads((ROOT / "evolution/state.json").read_text()))
+            state = fresh_state()
             state["portfolio"].append({
                 "actor_id": "old-public", "title": "Old experiment", "spec_name": "old-experiment",
                 "status": "public", "published_at": "2020-01-01T00:00:00+00:00",
