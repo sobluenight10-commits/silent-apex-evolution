@@ -1,5 +1,5 @@
 {
-  "baseline_fitness": 0.3466,
+  "baseline_fitness": 0.8047,
   "baseline_genome": {
     "demand_queries": [
       "market research",
@@ -52,14 +52,14 @@
   },
   "best_fitness": null,
   "best_genome": null,
-  "cycle": 3,
+  "cycle": 4,
   "failed_spec_hashes": [
     "541cda378fd0380a",
     "8303ef2c8edaafdb",
     "95fcc7ca1ffd54aa",
     "cc54edcadc2e4668"
   ],
-  "generation_start_cycle": 1,
+  "generation_start_cycle": 4,
   "history": [
     {
       "attempt": 1,
