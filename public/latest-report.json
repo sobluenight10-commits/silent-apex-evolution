@@ -1,5 +1,5 @@
 {
-  "cycle": 2,
+  "cycle": 3,
   "data_complete": false,
   "evolution": {
     "deprecated_this_cycle": [],
@@ -34,7 +34,7 @@
     "source_kind": "none",
     "strategy_id": "weekly-two-product-profit-gated-hill-climb"
   },
-  "generated_at_utc": "2027-01-01T00:47:44.835958+00:00",
+  "generated_at_utc": "2027-01-01T13:20:36.658829+00:00",
   "guardrails": {
     "auto_publish": true,
     "canary_required_passes": 1,
@@ -47,10 +47,16 @@
   },
   "market_demand_proxy": [
     {
-      "demand_proxy": 60.23,
+      "demand_proxy": 59.5,
       "query": "ad creative research",
       "top_actor": "jmlp/meta-ad-library-scraper",
       "top_users_30d": 2426
+    },
+    {
+      "demand_proxy": 58.27,
+      "query": "market research",
+      "top_actor": "automationnation/google-trends-scraper",
+      "top_users_30d": 1636
     },
     {
       "demand_proxy": 31.8,
@@ -59,22 +65,16 @@
       "top_users_30d": 1655
     },
     {
-      "demand_proxy": 28.78,
-      "query": "market research",
-      "top_actor": "automationnation/google-trends-scraper",
-      "top_users_30d": 1636
-    },
-    {
-      "demand_proxy": 24.35,
-      "query": "AI brand visibility",
-      "top_actor": "trakk/ahrefs-seo-scraper",
-      "top_users_30d": 1307
-    },
-    {
-      "demand_proxy": 22.09,
+      "demand_proxy": 26.64,
       "query": "product research",
       "top_actor": "automationnation/google-trends-scraper",
       "top_users_30d": 1636
+    },
+    {
+      "demand_proxy": 25.93,
+      "query": "AI brand visibility",
+      "top_actor": "trakk/ahrefs-seo-scraper",
+      "top_users_30d": 1465
     }
   ],
   "portfolio": {

@@ -52,7 +52,7 @@
   },
   "best_fitness": null,
   "best_genome": null,
-  "cycle": 2,
+  "cycle": 3,
   "failed_spec_hashes": [
     "541cda378fd0380a",
     "8303ef2c8edaafdb",
@@ -100,7 +100,7 @@
     {
       "actor_id": "r2NGOl6pdu3wEoDRf",
       "cost_usd": null,
-      "is_listed": null,
+      "is_listed": true,
       "paying_users": null,
       "pricing_model": "PAY_PER_EVENT",
       "profit_usd": null,
@@ -119,7 +119,7 @@
     {
       "actor_id": "rsm7LOz0XA04ahjKI",
       "cost_usd": null,
-      "is_listed": null,
+      "is_listed": true,
       "paying_users": null,
       "pricing_model": "PAY_PER_EVENT",
       "profit_usd": null,
