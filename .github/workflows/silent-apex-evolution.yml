@@ -22,7 +22,9 @@ jobs:
       APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
       LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-      LLM_MODEL: ${{ vars.LLM_MODEL }}
+      LLM_MODEL: openai/gpt-6.2-sol
+      LLM_REASONING_EFFORT: medium
+      LLM_VERBOSITY: low
       PYTHONPATH: scripts
     steps:
       - name: Check out evolution repository

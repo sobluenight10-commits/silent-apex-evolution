@@ -1,0 +1,237 @@
+{
+  "summary": {
+    "product": "LaufzeitRadar",
+    "event_name": "contract-expiry-signal",
+    "event_price_usd": 0.02,
+    "as_of_date": "2027-01-01",
+    "expiry_from": "2027-01-01",
+    "expiry_to": "2028-12-31",
+    "buyer_country": "DEU",
+    "cpv_codes": [
+      "90910000"
+    ],
+    "query": "classification-cpv=90910000 AND buyer-country=DEU AND form-type=result AND contract-duration-end-date-lot>=20270101 AND contract-duration-end-date-lot<=20281231 SORT BY contract-duration-end-date-lot",
+    "ted_matching_notices": 1658,
+    "notices_scanned": 5,
+    "api_pages": 1,
+    "eligible_unique_periods_scanned": 5,
+    "rows_returned": 3,
+    "result_cap_applied": true,
+    "scan_cap_applied": true,
+    "retrieved_at": "2027-01-01T00:25:11.469047+00:00",
+    "re_tender_status": "not_confirmed",
+    "limitations": [
+      "A published contract end date is a watch signal, not confirmation of a renewal or future tender.",
+      "Winner names are notice-level evidence and are not assigned to individual lots or periods unless the source structure is unambiguous.",
+      "Award values are notice totals when present, not lot allocations.",
+      "TED coverage excludes some lower-value and national-only procurement; dates and notices can be corrected by the publisher.",
+      "Verify every opportunity against the official TED notice and buyer documentation before commercial action."
+    ]
+  },
+  "rows": [
+    {
+      "signal_id": "ad9ec30b7a9d4ad35ea7",
+      "opportunity_type": "published_contract_expiry_watch",
+      "publication_number": "831847-2025",
+      "procedure_identifier": "cc9fd0c9-f648-44c7-aafc-7501d06fb916",
+      "title": "Unterhalts- und Glasreinigung für die AOK NordWest",
+      "description": "Gegenstand der Ausschreibung ist die Glas- und Unterhaltsreinigung an verschiedenen Standorten der AOK NordWest zu Pauschalpreisen für die jeweiligen Lose.",
+      "buyer_names": [
+        "AOK NordWest - Die Gesundheitskasse."
+      ],
+      "buyer_country": "DEU",
+      "buyer_cities": [
+        "Hagen"
+      ],
+      "cpv_codes": [
+        "90911000",
+        "90911300"
+      ],
+      "publication_date": "2025-12-15",
+      "contract_conclusion_date": "2025-12-02",
+      "contract_start_date": "2026-01-01",
+      "contract_end_date": "2028-01-31",
+      "end_date_basis": "explicit_TED_contract_duration_end_date_lot",
+      "period_mapping": "paired_source_date_arrays",
+      "days_to_expiry": 395,
+      "expiry_bucket": "366-730_days",
+      "winner_names": [
+        "ISO Dienstleistungen Inh. Mahpuz Erkaya",
+        "WISAG Gebäudereinigung Nordwest Nord GmbH & Co. KG",
+        "Prompt Gebäudereinigung GmbH",
+        "Stölting GmbH Reinigung und Service",
+        "Ankaclean",
+        "NIEDERBERGER Duisburg GmbH & Co. KG",
+        "Klarsicht Glas- und Gebäudereinigungs GmbH"
+      ],
+      "winner_attribution": "multiple_notice_level_winners_not_assigned_to_period",
+      "award_value_notice_total": null,
+      "award_value_currency": "EUR",
+      "award_value_scope": "notice_total_not_lot_allocation",
+      "renewal_maximum_source_values": [
+        "2"
+      ],
+      "renewal_description_source_text": [
+        "1)Los 1 = Standort Bocholt 1. Vertragslaufzeit (25 Monate) 01.01.2026 bis 31.01.2028 Los 1 = Standort Borken 1. Vertragslaufzeit (24 Monate) 01.02.2026 bis 31.01.2028 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "(1) Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde. (2) Eventuelle Abweichungen zu diesen Vertragslaufzeiten sind den Loseigenen Angaben zu entnehmen.",
+        "1) Los 5 = Standorte: Beckum, Bocholt (Im Fisserhook 11), Coesfeld, Lüdinghausen, Münster und Warendorf 1. Vertragslaufzeit (25 Monate) 01.02.2026 bis 28.02.2028 Los 5 = Standorte: Ahaus, Bocholt (Hohenstaufenstraße11) Borken, Emsdetten, Ibbenbüren, Rheine, Steinfurt 1. Vertragslaufzeit (24 Monate) 01.03.2026 bis 28.02.2028 Vertrag endet nach zweimaliger Verlängerung am 28.02.2030. 2) Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) 1. Vertragslaufzeit beginnt erst am 01.03.2026 und endet nach zweimaliger Verlängerung am 28.02.2030 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) 1. Vertragslaufzeit beginnt erst am 01.03.2026 und endet nach zweimaliger Verlängerung am 28.02.2030. 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) Vertrag endet nach zweimaliger Verlängerung erst am 28.02.2030 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) Vertrag endet nach zweimaliger Verlängerung erst am 28.02.20230 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde."
+      ],
+      "evidence_url": "https://ted.europa.eu/de/notice/-/detail/831847-2025",
+      "evidence_source": "EU TED Search API v3",
+      "evidence_fields": [
+        "contract-duration-start-date-lot",
+        "contract-duration-end-date-lot",
+        "buyer-name",
+        "winner-name"
+      ],
+      "as_of_date": "2027-01-01",
+      "retrieved_at": "2027-01-01T00:25:11.469047+00:00",
+      "re_tender_status": "not_confirmed",
+      "limitations": [
+        "A published contract end date is a watch signal, not confirmation of a renewal or future tender.",
+        "Winner names are notice-level evidence and are not assigned to individual lots or periods unless the source structure is unambiguous.",
+        "Award values are notice totals when present, not lot allocations.",
+        "TED coverage excludes some lower-value and national-only procurement; dates and notices can be corrected by the publisher.",
+        "Verify every opportunity against the official TED notice and buyer documentation before commercial action."
+      ]
+    },
+    {
+      "signal_id": "87d8800237041d9d9212",
+      "opportunity_type": "published_contract_expiry_watch",
+      "publication_number": "831847-2025",
+      "procedure_identifier": "cc9fd0c9-f648-44c7-aafc-7501d06fb916",
+      "title": "Unterhalts- und Glasreinigung für die AOK NordWest",
+      "description": "Gegenstand der Ausschreibung ist die Glas- und Unterhaltsreinigung an verschiedenen Standorten der AOK NordWest zu Pauschalpreisen für die jeweiligen Lose.",
+      "buyer_names": [
+        "AOK NordWest - Die Gesundheitskasse."
+      ],
+      "buyer_country": "DEU",
+      "buyer_cities": [
+        "Hagen"
+      ],
+      "cpv_codes": [
+        "90911000",
+        "90911300"
+      ],
+      "publication_date": "2025-12-15",
+      "contract_conclusion_date": "2025-12-02",
+      "contract_start_date": "2026-02-01",
+      "contract_end_date": "2028-02-29",
+      "end_date_basis": "explicit_TED_contract_duration_end_date_lot",
+      "period_mapping": "paired_source_date_arrays",
+      "days_to_expiry": 424,
+      "expiry_bucket": "366-730_days",
+      "winner_names": [
+        "ISO Dienstleistungen Inh. Mahpuz Erkaya",
+        "WISAG Gebäudereinigung Nordwest Nord GmbH & Co. KG",
+        "Prompt Gebäudereinigung GmbH",
+        "Stölting GmbH Reinigung und Service",
+        "Ankaclean",
+        "NIEDERBERGER Duisburg GmbH & Co. KG",
+        "Klarsicht Glas- und Gebäudereinigungs GmbH"
+      ],
+      "winner_attribution": "multiple_notice_level_winners_not_assigned_to_period",
+      "award_value_notice_total": null,
+      "award_value_currency": "EUR",
+      "award_value_scope": "notice_total_not_lot_allocation",
+      "renewal_maximum_source_values": [
+        "2"
+      ],
+      "renewal_description_source_text": [
+        "1)Los 1 = Standort Bocholt 1. Vertragslaufzeit (25 Monate) 01.01.2026 bis 31.01.2028 Los 1 = Standort Borken 1. Vertragslaufzeit (24 Monate) 01.02.2026 bis 31.01.2028 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "(1) Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde. (2) Eventuelle Abweichungen zu diesen Vertragslaufzeiten sind den Loseigenen Angaben zu entnehmen.",
+        "1) Los 5 = Standorte: Beckum, Bocholt (Im Fisserhook 11), Coesfeld, Lüdinghausen, Münster und Warendorf 1. Vertragslaufzeit (25 Monate) 01.02.2026 bis 28.02.2028 Los 5 = Standorte: Ahaus, Bocholt (Hohenstaufenstraße11) Borken, Emsdetten, Ibbenbüren, Rheine, Steinfurt 1. Vertragslaufzeit (24 Monate) 01.03.2026 bis 28.02.2028 Vertrag endet nach zweimaliger Verlängerung am 28.02.2030. 2) Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) 1. Vertragslaufzeit beginnt erst am 01.03.2026 und endet nach zweimaliger Verlängerung am 28.02.2030 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) 1. Vertragslaufzeit beginnt erst am 01.03.2026 und endet nach zweimaliger Verlängerung am 28.02.2030. 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) Vertrag endet nach zweimaliger Verlängerung erst am 28.02.2030 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde.",
+        "1) Vertrag endet nach zweimaliger Verlängerung erst am 28.02.20230 2)Standardmäßig beträgt die Hauptvertragslaufzeit 24 Monate. Die Vertragszeiten verlängern sich längstens zweimal um jeweils 12 Monate automatisch, soweit nicht sechs Monate vor dem jeweiligen Vertragsende schriftlich von einer der beiden Vertragsparteien gekündigt wurde."
+      ],
+      "evidence_url": "https://ted.europa.eu/de/notice/-/detail/831847-2025",
+      "evidence_source": "EU TED Search API v3",
+      "evidence_fields": [
+        "contract-duration-start-date-lot",
+        "contract-duration-end-date-lot",
+        "buyer-name",
+        "winner-name"
+      ],
+      "as_of_date": "2027-01-01",
+      "retrieved_at": "2027-01-01T00:25:11.469047+00:00",
+      "re_tender_status": "not_confirmed",
+      "limitations": [
+        "A published contract end date is a watch signal, not confirmation of a renewal or future tender.",
+        "Winner names are notice-level evidence and are not assigned to individual lots or periods unless the source structure is unambiguous.",
+        "Award values are notice totals when present, not lot allocations.",
+        "TED coverage excludes some lower-value and national-only procurement; dates and notices can be corrected by the publisher.",
+        "Verify every opportunity against the official TED notice and buyer documentation before commercial action."
+      ]
+    },
+    {
+      "signal_id": "39aec3ad561ac5d902e9",
+      "opportunity_type": "published_contract_expiry_watch",
+      "publication_number": "275762-2024",
+      "procedure_identifier": "0702b46c-6590-4d5a-a171-612f3a9a7af4",
+      "title": "Gebäudereinigung Nordwalde",
+      "description": "Unterhalts-, Grund- und Glasreinigung",
+      "buyer_names": [
+        "Gemeinde Nordwalde"
+      ],
+      "buyer_country": "DEU",
+      "buyer_cities": [
+        "Nordwalde"
+      ],
+      "cpv_codes": [
+        "90910000",
+        "90911000",
+        "90911300",
+        "90919000",
+        "90919100",
+        "90919300"
+      ],
+      "publication_date": "2024-05-10",
+      "contract_conclusion_date": "2024-05-07",
+      "contract_start_date": "2024-07-01",
+      "contract_end_date": "2028-03-31",
+      "end_date_basis": "explicit_TED_contract_duration_end_date_lot",
+      "period_mapping": "single_start_notice_period",
+      "days_to_expiry": 455,
+      "expiry_bucket": "366-730_days",
+      "winner_names": [
+        "Piepenbrock DienstleistungenGmbH & Co. KG",
+        "ray facility management group | Nils Bogdol GmbH,"
+      ],
+      "winner_attribution": "multiple_notice_level_winners_not_assigned_to_period",
+      "award_value_notice_total": null,
+      "award_value_currency": null,
+      "award_value_scope": "notice_total_not_lot_allocation",
+      "renewal_maximum_source_values": [
+        "2"
+      ],
+      "renewal_description_source_text": [
+        "Verlängerung zweimal um jeweils 12 Monate möglich",
+        "Verlängerung zweimal um jeweils 12 Monate"
+      ],
+      "evidence_url": "https://ted.europa.eu/de/notice/-/detail/275762-2024",
+      "evidence_source": "EU TED Search API v3",
+      "evidence_fields": [
+        "contract-duration-start-date-lot",
+        "contract-duration-end-date-lot",
+        "buyer-name",
+        "winner-name"
+      ],
+      "as_of_date": "2027-01-01",
+      "retrieved_at": "2027-01-01T00:25:11.469047+00:00",
+      "re_tender_status": "not_confirmed",
+      "limitations": [
+        "A published contract end date is a watch signal, not confirmation of a renewal or future tender.",
+        "Winner names are notice-level evidence and are not assigned to individual lots or periods unless the source structure is unambiguous.",
+        "Award values are notice totals when present, not lot allocations.",
+        "TED coverage excludes some lower-value and national-only procurement; dates and notices can be corrected by the publisher.",
+        "Verify every opportunity against the official TED notice and buyer documentation before commercial action."
+      ]
+    }
+  ]
+}

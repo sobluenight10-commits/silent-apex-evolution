@@ -16,10 +16,12 @@ BACKEND = "https://console-backend.apify.com"
 
 
 class ApifyAPIError(RuntimeError):
-    def __init__(self, status: int, operation: str):
-        super().__init__(f"Apify API {operation} failed with HTTP {status}")
+    def __init__(self, status: int, operation: str, detail: str = ""):
         self.status = status
         self.operation = operation
+        self.detail = detail[:240]
+        suffix = f": {self.detail}" if self.detail else ""
+        super().__init__(f"Apify API {operation} failed with HTTP {status}{suffix}")
 
 
 class ApifyClient:
@@ -32,7 +34,14 @@ class ApifyClient:
         headers["Authorization"] = f"Bearer {self.token}"
         response = self.session.request(method, url, headers=headers, timeout=kwargs.pop("timeout", 60), **kwargs)
         if response.status_code >= 400:
-            raise ApifyAPIError(response.status_code, operation)
+            detail = ""
+            try:
+                payload = response.json()
+                error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                detail = str(error.get("message") or payload.get("message") or "")[:240]
+            except (ValueError, AttributeError):
+                pass
+            raise ApifyAPIError(response.status_code, operation, detail.replace(self.token, "[redacted]"))
         return response
 
     @staticmethod
@@ -48,7 +57,7 @@ class ApifyClient:
             "description": spec["description"],
             "isPublic": False,
             "actorPermissionLevel": "LIMITED_PERMISSIONS",
-            "defaultRunOptions": {"build": "latest", "timeoutSecs": 180, "memoryMbytes": 512, "maxItems": 50},
+            "defaultRunOptions": {"build": "latest", "timeoutSecs": 180, "memoryMbytes": 512},
             "versions": [{
                 "versionNumber": "0.1",
                 "sourceType": "SOURCE_FILES",
@@ -79,7 +88,8 @@ class ApifyClient:
             "POST",
             f"{API}/actors/{actor_id}/run-sync-get-dataset-items",
             "smoke_run",
-            params={"build": "latest", "timeout": 150, "memory": 512, "maxTotalChargeUsd": max_charge_usd},
+            # Private canaries are not PPE yet; a PPE charge limit is invalid at this stage.
+            params={"build": "latest", "timeout": 150, "memory": 512},
             json=input_data,
             timeout=180,
         )

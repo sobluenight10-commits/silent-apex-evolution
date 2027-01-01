@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "LaufzeitRadar output",
+  "description": "Unique evidence-linked contract-expiry watch periods and an uncharged run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Contract-expiry signals",
+      "description": "One row per unique TED notice and explicit contract period.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Coverage, caps, row counts, and explicit evidence limitations.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

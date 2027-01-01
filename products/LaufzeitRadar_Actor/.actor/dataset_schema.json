@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "title": "LaufzeitRadar contract-expiry signal",
+  "description": "One published contract-period watch row; not a confirmed renewal, re-tender, legal finding, or lot-level winner allocation.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "signal_id": {"type": "string", "title": "Unique signal ID"},
+      "publication_number": {"type": "string", "title": "TED publication number"},
+      "title": {"type": "string", "title": "Contract title"},
+      "buyer_names": {"type": "array", "items": {"type": "string"}, "title": "Public buyer names"},
+      "contract_start_date": {"type": ["string", "null"], "title": "Published contract start"},
+      "contract_end_date": {"type": "string", "title": "Published contract end"},
+      "days_to_expiry": {"type": "integer", "title": "Days from as-of date"},
+      "expiry_bucket": {"type": "string", "title": "Review window"},
+      "winner_names": {"type": "array", "items": {"type": "string"}, "title": "Notice-level winner names"},
+      "winner_attribution": {"type": "string", "title": "Winner evidence scope"},
+      "award_value_notice_total": {"type": ["number", "null"], "title": "Notice-total award value"},
+      "award_value_currency": {"type": ["string", "null"], "title": "Award currency"},
+      "cpv_codes": {"type": "array", "items": {"type": "string"}, "title": "CPV codes"},
+      "evidence_url": {"type": "string", "title": "Official evidence URL"},
+      "re_tender_status": {"type": "string", "title": "Re-tender status", "enum": ["not_confirmed"]},
+      "limitations": {"type": "array", "items": {"type": "string"}, "title": "Evidence limitations"}
+    },
+    "required": ["signal_id", "publication_number", "title", "contract_end_date", "days_to_expiry", "winner_attribution", "evidence_url", "re_tender_status", "limitations"]
+  },
+  "views": {
+    "expiry_watch": {
+      "title": "Expiry watch list",
+      "description": "Sort by explicit contract end and open the official notice before acting.",
+      "transformation": {
+        "fields": ["contract_end_date", "days_to_expiry", "title", "buyer_names", "winner_names", "award_value_notice_total", "award_value_currency", "cpv_codes", "evidence_url", "winner_attribution", "re_tender_status"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "contract_end_date": {"label": "Contract end", "format": "text"},
+          "days_to_expiry": {"label": "Days", "format": "number"},
+          "title": {"label": "Contract", "format": "text"},
+          "buyer_names": {"label": "Buyer", "format": "array"},
+          "winner_names": {"label": "Notice-level winner", "format": "array"},
+          "award_value_notice_total": {"label": "Notice value", "format": "number"},
+          "award_value_currency": {"label": "Currency", "format": "text"},
+          "cpv_codes": {"label": "CPV", "format": "array"},
+          "evidence_url": {"label": "Official notice", "format": "link"},
+          "winner_attribution": {"label": "Winner scope", "format": "text"},
+          "re_tender_status": {"label": "Re-tender", "format": "text"}
+        }
+      }
+    }
+  }
+}

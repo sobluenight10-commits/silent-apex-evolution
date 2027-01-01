@@ -1,0 +1,55 @@
+name: Release LaufzeitRadar and reconcile weekly target
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: silent-apex-self-evolution
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+      LLM_MODEL: openai/gpt-6.2-sol
+      LLM_REASONING_EFFORT: medium
+      LLM_VERBOSITY: low
+      PYTHONPATH: scripts
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime dependencies
+        run: python -m pip install --quiet requests
+
+      - name: Run evolution and release-gate tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run LaufzeitRadar fixture tests
+        working-directory: products/LaufzeitRadar_Actor
+        run: python -m unittest discover -s tests -v
+
+      - name: Build, smoke, monetize, and verify public billing
+        run: python scripts/release_laufzeitrader.py
+
+      - name: Reconcile verified products and refresh dashboard report
+        run: python scripts/evolve.py
+
+      - name: Persist verified release and numerical report
+        run: |
+          git config user.name "silent-apex-evolution[bot]"
+          git config user.email "silent-apex-evolution[bot]@users.noreply.github.com"
+          git add evolution/genome.json evolution/state.json public/latest-report.json public/laufzeitrader-release.json
+          git diff --cached --quiet || (git commit -m "release: verify LaufzeitRadar public PPE" && git push)

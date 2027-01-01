@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "laufzeitrader",
+  "title": "LaufzeitRadar — EU Contract Expiry & Renewal Signals",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "datasets": {
+      "default": "./dataset_schema.json"
+    }
+  },
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024
+}

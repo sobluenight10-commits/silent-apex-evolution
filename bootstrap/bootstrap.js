@@ -218,8 +218,8 @@ async function main() {
   const repoName = await promptText('2) 새 공개 repo 이름 [silent-apex-evolution]: ', 'silent-apex-evolution');
   const apifyToken = await promptSecret('3) Apify API 토큰 (90일, ID/PW 아님, 화면 비표시): ');
   const llmApiKey = await promptSecret('4) LLM API 키 (Moonshot/OpenAI/OpenRouter 등, 화면 비표시): ');
-  const llmBaseUrl = await promptText('5) OpenAI 호환 base URL [https://api.moonshot.ai/v1]: ', 'https://api.moonshot.ai/v1');
-  const llmModel = await promptText('6) 사용할 모델명 (공급자 문서의 정확한 모델 ID): ', '');
+  const llmBaseUrl = await promptText('5) OpenAI 호환 base URL [https://openrouter.ai/api/v1]: ', 'https://openrouter.ai/api/v1');
+  const llmModel = await promptText('6) 사용할 모델명 [openai/gpt-6.2-sol]: ', 'openai/gpt-6.2-sol');
   if (!githubToken || !apifyToken || !llmApiKey || !llmModel) throw new Error('필수 토큰 또는 모델명이 비어 있습니다. 아무것도 업로드하지 않았습니다.');
 
   const result = await runBootstrap({ githubToken, repoName, apifyToken, llmApiKey, llmBaseUrl, llmModel });

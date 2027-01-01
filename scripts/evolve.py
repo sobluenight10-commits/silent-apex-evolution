@@ -214,6 +214,33 @@ def ensure_weekly_production(state: dict[str, Any], now: datetime, target: int) 
     return weekly
 
 
+def reconcile_verified_public_products(state: dict[str, Any], now: datetime) -> dict[str, Any]:
+    """Count verified manual and engine releases once, without counting private canaries."""
+    weekly = state["weekly_production"]
+    week_start = utc_week_start(now)
+    verified_ids = set()
+    for item in state.get("portfolio", []):
+        status = item.get("status")
+        verified = status == "public" or (
+            status == "tracked"
+            and item.get("public_release_verified") is True
+            and item.get("pricing_model") == "PAY_PER_EVENT"
+        )
+        published_at = item.get("published_at")
+        if not verified or not published_at or not item.get("actor_id"):
+            continue
+        try:
+            published = datetime.fromisoformat(str(published_at).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if utc_week_start(published) == week_start:
+            verified_ids.add(str(item["actor_id"]))
+    weekly["published"] = max(int(weekly.get("published", 0)), len(verified_ids))
+    weekly["verified_public_product_ids"] = sorted(verified_ids)
+    update_weekly_status(weekly)
+    return weekly
+
+
 def process_candidate(
     candidate: dict[str, Any],
     source_kind: str,
@@ -299,7 +326,13 @@ def process_candidate(
         weekly["rejected"] += 1
         experiment["kind"] = "canary_failed"
         status = getattr(exc, "status", None)
+        operation = getattr(exc, "operation", None)
+        detail = getattr(exc, "detail", "")
         experiment["reason"] = f"canary_deploy_or_smoke_failed_{type(exc).__name__}_{status or 'unknown'}"
+        if operation:
+            experiment["failure_operation"] = str(operation)[:80]
+        if detail:
+            experiment["failure_detail"] = str(detail)[:240]
         state["history"].append({"cycle": state["cycle"], "attempt": attempt_number, "kind": "canary_failed", "title": candidate.get("title"), "reason": experiment["reason"]})
     return experiment
 
@@ -357,6 +390,7 @@ def run_cycle(client: Any = None, llm_func: Callable[..., dict[str, Any]] | None
 
     # The weekly target counts actual public PPE promotions, never candidate volume.
     weekly = ensure_weekly_production(state, now, int(genome.get("weekly_program_target", 2)))
+    weekly = reconcile_verified_public_products(state, now)
     weekly["deprecated"] += len(killed)
     update_weekly_status(weekly)
     attempts_at_cycle_start = weekly["attempts"]
