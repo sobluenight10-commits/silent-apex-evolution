@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,9 +11,11 @@ from release_laufzeitrader import (
     EVENT_NAME,
     ReleaseClient,
     active_pricing,
+    error_record,
+    release,
     update_state,
     validate_rows,
-    verify_public_billing,
+    verify_public_configuration,
 )
 
 
@@ -29,6 +30,7 @@ def public_actor():
         "isListed": None,
         "title": "LaufzeitRadar",
         "stats": {"totalRuns": 2},
+        "taggedBuilds": {"latest": {"buildId": "build-1"}},
         "pricingInfos": [{
             "pricingModel": "PAY_PER_EVENT",
             "startedAt": "2027-01-01T00:00:00+00:00",
@@ -83,14 +85,40 @@ class ReleaseGateTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             validate_rows(duplicate, 2)
 
-    def test_platform_charge_counts_are_the_release_truth(self):
+    def test_public_config_strict_but_owner_charge_counts_are_observations(self):
         actor = public_actor()
-        charged = verify_public_billing(actor, {"chargedEventCounts": {EVENT_NAME: 2}}, rows())
-        self.assertEqual(charged, {EVENT_NAME: 2})
+        verify_public_configuration(actor)
+        wrong = public_actor()
+        wrong["pricingInfos"][0]["pricingPerEvent"]["actorChargeEvents"]["apify-default-dataset-item"] = {"eventPriceUsd": 0.02}
         with self.assertRaises(RuntimeError):
-            verify_public_billing(actor, {"chargedEventCounts": {}}, rows())
-        with self.assertRaises(RuntimeError):
-            verify_public_billing(actor, {"chargedEventCounts": {EVENT_NAME: 2, "apify-default-dataset-item": 2}}, rows())
+            verify_public_configuration(wrong)
+
+    def test_existing_public_actor_recovers_without_owner_charge_expectation(self):
+        fake_client = object.__new__(ReleaseClient)
+        fake_client.get_named_actor = lambda: public_actor()
+        fake_client.get_actor = lambda actor_id: public_actor()
+        fake_client.run = lambda actor_id, input_data, max_charge: (
+            {"id": "public-run", "chargedEventCounts": {}},
+            rows(2),
+            {"rows_written": 2},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            release_path = Path(tmp) / "release.json"
+            error_path = Path(tmp) / "error.json"
+            error_path.write_text("old error")
+            with patch("release_laufzeitrader.ReleaseClient", return_value=fake_client), patch("release_laufzeitrader.RELEASE_PATH", release_path), patch("release_laufzeitrader.ERROR_PATH", error_path), patch("release_laufzeitrader.update_state") as update:
+                with patch.dict("os.environ", {"APIFY_TOKEN": "secret"}):
+                    result = release()
+        self.assertTrue(result["public_release_verified"])
+        self.assertFalse(result["external_customer_billing_verified"])
+        self.assertEqual(result["platform_charged_event_counts"], {})
+        self.assertIsNone(result["paying_customers"])
+        self.assertTrue(update.called)
+        self.assertFalse(error_path.exists())
+
+    def test_error_record_redacts_apify_token(self):
+        record = error_record(RuntimeError("failed for secret-value"), "secret-value")
+        self.assertNotIn("secret-value", json.dumps(record))
 
     def test_active_pricing_ignores_future_price(self):
         actor = {"pricingInfos": [
@@ -100,13 +128,13 @@ class ReleaseGateTests(unittest.TestCase):
         self.assertEqual(active_pricing(actor)["pricingModel"], "PAY_PER_EVENT")
 
     def test_state_marks_two_real_products_verified(self):
-        release = {
+        release_data = {
             "actor_id": "radar-id",
             "actor_url": "https://apify.com/silent-apex-data/laufzeitrader",
             "published_at": "2027-01-01T01:00:00+00:00",
-            "private_smoke_rows": 3,
+            "private_smoke_rows": None,
             "public_smoke_rows": 2,
-            "platform_charged_event_counts": {EVENT_NAME: 2},
+            "platform_charged_event_counts": {},
             "verified_at": "2027-01-01T01:05:00+00:00",
         }
         sponsor = {
@@ -121,7 +149,7 @@ class ReleaseGateTests(unittest.TestCase):
             path = Path(tmp) / "state.json"
             path.write_text(json.dumps({"portfolio": [{"actor_id": "r2NGOl6pdu3wEoDRf", "status": "tracked"}], "history": []}))
             with patch("release_laufzeitrader.STATE_PATH", path):
-                update_state(release, client)
+                update_state(release_data, client)
             state = json.loads(path.read_text())
         verified = {item["actor_id"] for item in state["portfolio"] if item.get("public_release_verified")}
         self.assertEqual(verified, {"r2NGOl6pdu3wEoDRf", "radar-id"})

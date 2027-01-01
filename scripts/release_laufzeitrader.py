@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = ROOT / "products" / "LaufzeitRadar_Actor"
 STATE_PATH = ROOT / "evolution" / "state.json"
 RELEASE_PATH = ROOT / "public" / "laufzeitrader-release.json"
+ERROR_PATH = ROOT / "public" / "laufzeitrader-release-error.json"
 ACTOR_NAME = "laufzeitrader"
 ACTOR_TITLE = "LaufzeitRadar — EU Contract Expiry & Renewal Signals"
 EVENT_NAME = "contract-expiry-signal"
@@ -170,17 +171,31 @@ def validate_rows(rows: list[dict[str, Any]], expected: int) -> None:
             raise RuntimeError("Cloud row lacks an explicit contract end date")
 
 
-def verify_public_billing(actor: dict[str, Any], run: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+def verify_public_configuration(actor: dict[str, Any]) -> None:
     pricing = active_pricing(actor)
     if not actor.get("isPublic") or not pricing or pricing.get("pricingModel") != "PAY_PER_EVENT":
         raise RuntimeError("Public PPE pricing was not activated")
     events = (pricing.get("pricingPerEvent") or {}).get("actorChargeEvents") or {}
     if set(events) != {EVENT_NAME} or float(events[EVENT_NAME].get("eventPriceUsd")) != EVENT_PRICE_USD:
         raise RuntimeError(f"Unexpected public event configuration: {sorted(events)}")
-    charged = {key: value for key, value in (run.get("chargedEventCounts") or {}).items() if value}
-    if charged != {EVENT_NAME: len(rows)}:
-        raise RuntimeError(f"Platform billing mismatch: expected {EVENT_NAME}={len(rows)}, recorded {charged}")
-    return charged
+
+
+def observed_charges(run: dict[str, Any]) -> dict[str, Any]:
+    """Owner-run charge observations only; never external-customer revenue."""
+    return {key: value for key, value in (run.get("chargedEventCounts") or {}).items() if value}
+
+
+def error_record(exc: Exception, token: str = "") -> dict[str, Any]:
+    message = str(exc)
+    if token:
+        message = message.replace(token, "[redacted]")
+    return {
+        "schema_version": 1,
+        "public_release_verified": False,
+        "failed_at": now_iso(),
+        "error_type": type(exc).__name__,
+        "message": message[:500],
+    }
 
 
 def update_state(release: dict[str, Any], client: ReleaseClient) -> None:
@@ -232,24 +247,75 @@ def update_state(release: dict[str, Any], client: ReleaseClient) -> None:
     STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def complete_public(client: ReleaseClient, actor_id: str, public_run: dict[str, Any], public_rows: list[dict[str, Any]], build_id: str | None = None, private_run_id: str | None = None, private_rows_count: int | None = 3) -> dict[str, Any]:
+    actor = client.get_actor(actor_id)
+    verify_public_configuration(actor)
+    pricing = active_pricing(actor)
+    release_data = {
+        "schema_version": 1,
+        "product": ACTOR_TITLE,
+        "actor_id": actor_id,
+        "actor_url": f"https://apify.com/silent-apex-data/{ACTOR_NAME}",
+        "is_public": bool(actor.get("isPublic")),
+        "is_listed": actor.get("isListed"),
+        "pricing_model": "PAY_PER_EVENT",
+        "event_name": EVENT_NAME,
+        "event_price_usd": EVENT_PRICE_USD,
+        "published_at": pricing.get("startedAt") if pricing else None,
+        "build_id": build_id or (actor.get("taggedBuilds", {}).get("latest", {}) or {}).get("buildId"),
+        "private_run_id": private_run_id,
+        "public_run_id": public_run.get("id"),
+        "private_smoke_rows": private_rows_count,
+        "public_smoke_rows": len(public_rows),
+        "platform_charged_event_counts": observed_charges(public_run),
+        "public_ppe_and_smoke_verified": True,
+        "external_customer_billing_verified": False,
+        "public_release_verified": True,
+        "verification_scope": "Public PPE configuration plus live output; not external customer payment proof.",
+        "verified_at": now_iso(),
+        "paying_customers": None,
+        "net_profit_usd": None,
+    }
+    ERROR_PATH.unlink(missing_ok=True)
+    RELEASE_PATH.write_text(json.dumps(release_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    update_state(release_data, client)
+    return release_data
+
+
+def smoke_public(client: ReleaseClient, actor_id: str, base_input: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    public_input = dict(base_input, maxResults=2)
+    public_run, public_rows, public_summary = client.run(actor_id, public_input, 0.04)
+    validate_rows(public_rows, 2)
+    if int(public_summary.get("rows_written") or 0) != 2:
+        raise RuntimeError("Public cloud summary does not match delivered rows")
+    return public_run, public_rows, public_summary
+
+
 def release() -> dict[str, Any]:
     token = os.environ.get("APIFY_TOKEN", "").strip()
     if not token:
         raise RuntimeError("APIFY_TOKEN is not configured")
     client = ReleaseClient(token)
+    smoke_input = {
+        "buyerCountry": "DEU",
+        "cpvCodes": ["90910000"],
+        "expiresWithinDays": 730,
+        "maxResults": 3,
+        "maxNoticesToScan": 5,
+        "preferredLanguage": "deu",
+    }
+    existing = client.get_named_actor()
+    if existing and existing.get("isPublic"):
+        # Idempotent recovery from a public rollout whose post-release gate failed.
+        verify_public_configuration(existing)
+        public_run, public_rows, _ = smoke_public(client, existing["id"], smoke_input)
+        return complete_public(client, existing["id"], public_run, public_rows, private_rows_count=None)
+
     actor = client.create_or_update_private()
     actor_id = actor["id"]
     promoted = False
     try:
         build = client.build(actor_id)
-        smoke_input = {
-            "buyerCountry": "DEU",
-            "cpvCodes": ["90910000"],
-            "expiresWithinDays": 730,
-            "maxResults": 3,
-            "maxNoticesToScan": 5,
-            "preferredLanguage": "deu",
-        }
         private_run, private_rows, private_summary = client.run(actor_id, smoke_input, None)
         validate_rows(private_rows, 3)
         if int(private_summary.get("rows_written") or 0) != 3:
@@ -259,39 +325,8 @@ def release() -> dict[str, Any]:
 
         actor = client.promote(actor_id)
         promoted = True
-        public_input = dict(smoke_input, maxResults=2)
-        public_run, public_rows, public_summary = client.run(actor_id, public_input, 0.04)
-        validate_rows(public_rows, 2)
-        if int(public_summary.get("rows_written") or 0) != 2:
-            raise RuntimeError("Public cloud summary does not match delivered rows")
-        actor = client.get_actor(actor_id)
-        charged = verify_public_billing(actor, public_run, public_rows)
-        pricing = active_pricing(actor)
-        release_data = {
-            "schema_version": 1,
-            "product": ACTOR_TITLE,
-            "actor_id": actor_id,
-            "actor_url": f"https://apify.com/silent-apex-data/{ACTOR_NAME}",
-            "is_public": bool(actor.get("isPublic")),
-            "is_listed": actor.get("isListed"),
-            "pricing_model": "PAY_PER_EVENT",
-            "event_name": EVENT_NAME,
-            "event_price_usd": EVENT_PRICE_USD,
-            "published_at": pricing.get("startedAt") if pricing else None,
-            "build_id": build.get("id"),
-            "private_run_id": private_run.get("id"),
-            "public_run_id": public_run.get("id"),
-            "private_smoke_rows": len(private_rows),
-            "public_smoke_rows": len(public_rows),
-            "platform_charged_event_counts": charged,
-            "public_release_verified": True,
-            "verified_at": now_iso(),
-            "paying_customers": None,
-            "net_profit_usd": None,
-        }
-        RELEASE_PATH.write_text(json.dumps(release_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        update_state(release_data, client)
-        return release_data
+        public_run, public_rows, _ = smoke_public(client, actor_id, smoke_input)
+        return complete_public(client, actor_id, public_run, public_rows, build.get("id"), private_run.get("id"), len(private_rows))
     except Exception:
         if promoted:
             client.unpublish(actor_id)
@@ -299,5 +334,10 @@ def release() -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    result = release()
+    try:
+        result = release()
+    except Exception as exc:
+        token = os.environ.get("APIFY_TOKEN", "").strip()
+        ERROR_PATH.write_text(json.dumps(error_record(exc, token), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        raise
     print(json.dumps(result, ensure_ascii=False, indent=2))

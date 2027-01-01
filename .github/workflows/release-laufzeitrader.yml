@@ -47,9 +47,10 @@ jobs:
       - name: Reconcile verified products and refresh dashboard report
         run: python scripts/evolve.py
 
-      - name: Persist verified release and numerical report
+      - name: Persist release result or readable failure evidence
+        if: always()
         run: |
           git config user.name "silent-apex-evolution[bot]"
           git config user.email "silent-apex-evolution[bot]@users.noreply.github.com"
-          git add evolution/genome.json evolution/state.json public/latest-report.json public/laufzeitrader-release.json
-          git diff --cached --quiet || (git commit -m "release: verify LaufzeitRadar public PPE" && git push)
+          git add -A -- evolution public
+          git diff --cached --quiet || (git commit -m "release: record LaufzeitRadar gate result" && git push)
