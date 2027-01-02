@@ -1,5 +1,5 @@
 {
-  "cycle": 4,
+  "cycle": 5,
   "data_complete": false,
   "evolution": {
     "deprecated_this_cycle": [],
@@ -34,7 +34,7 @@
     "source_kind": "none",
     "strategy_id": "weekly-two-product-profit-gated-hill-climb"
   },
-  "generated_at_utc": "2027-01-01T22:30:06.677481+00:00",
+  "generated_at_utc": "2027-01-02T11:52:28.418865+00:00",
   "guardrails": {
     "auto_publish": true,
     "canary_required_passes": 1,
@@ -47,7 +47,7 @@
   },
   "market_demand_proxy": [
     {
-      "demand_proxy": 59.41,
+      "demand_proxy": 59.37,
       "query": "ad creative research",
       "top_actor": "jmlp/meta-ad-library-scraper",
       "top_users_30d": 2444
@@ -71,10 +71,10 @@
       "top_users_30d": 1680
     },
     {
-      "demand_proxy": 25.55,
+      "demand_proxy": 22.46,
       "query": "AI brand visibility",
-      "top_actor": "trakk/ahrefs-seo-scraper",
-      "top_users_30d": 1467
+      "top_actor": "hyperbach/ai-search-answers",
+      "top_users_30d": 1158
     }
   ],
   "portfolio": {

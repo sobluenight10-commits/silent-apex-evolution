@@ -52,7 +52,7 @@
   },
   "best_fitness": null,
   "best_genome": null,
-  "cycle": 4,
+  "cycle": 5,
   "failed_spec_hashes": [
     "541cda378fd0380a",
     "8303ef2c8edaafdb",
